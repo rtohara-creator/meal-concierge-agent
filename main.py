@@ -14,9 +14,9 @@ from google.adk.runners import Runner
 from google.adk.sessions import DatabaseSessionService
 from google.genai import types
 
-from meal_concierge import config
-from meal_concierge.agent import app
-from meal_concierge.observability import log_event
+import config
+from agent import app
+from observability import log_event
 
 USER_ID = "demo-user"
 

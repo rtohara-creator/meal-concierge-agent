@@ -19,8 +19,8 @@ from typing import Any
 from google.adk.tools import ToolContext
 from pydantic import ValidationError
 
-from meal_concierge import schemas
-from meal_concierge.observability import traced_tool
+import schemas
+from observability import traced_tool
 
 # ---------------------------------------------------------------------------
 # Synthetic data

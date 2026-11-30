@@ -23,7 +23,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from meal_concierge.agent import app
+from agent import app
 
 DATASET = pathlib.Path(__file__).with_name("golden_dataset.json")
 

@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+      - name: Unit tests (deterministic, no model calls)
+        run: pytest -q
+      - name: Terraform validate
+        uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false && terraform validate
+
+  golden-eval:
+    # Runs the live golden-dataset regression suite when GCP auth is configured.
+    if: ${{ vars.GCP_PROJECT != '' }}
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: google-github-actions/auth@v2
+        with:
+          # Keyless Workload Identity Federation; no JSON keys stored in GitHub.
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: pip install -r requirements.txt
+      - run: python run_golden_eval.py --threshold 0.8
+        env:
+          GOOGLE_GENAI_USE_VERTEXAI: "TRUE"
+          GOOGLE_CLOUD_PROJECT: ${{ vars.GCP_PROJECT }}
+          GOOGLE_CLOUD_LOCATION: us-central1

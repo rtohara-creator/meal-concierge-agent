@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from meal_concierge import tools
-from meal_concierge.observability import redact_pii
+import tools
+from observability import redact_pii
 
 
 def test_search_recipes_filters_diet_and_dislikes():

@@ -15,7 +15,7 @@ from google.adk.tools.base_tool import BaseTool
 from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 
-from meal_concierge.observability import log_event, redact_obj, redact_pii, tracer
+from observability import log_event, redact_obj, redact_pii, tracer
 
 _INJECTION_PATTERNS = [
     re.compile(p, re.IGNORECASE)
