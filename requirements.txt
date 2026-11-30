@@ -1,0 +1,10 @@
+google-adk>=1.18.0
+google-genai
+pydantic>=2.6
+aiosqlite
+asyncpg
+google-cloud-secret-manager
+google-cloud-dlp
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-gcp-trace
