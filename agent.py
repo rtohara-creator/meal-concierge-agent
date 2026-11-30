@@ -17,9 +17,9 @@ from google.adk.apps import App
 from google.adk.apps.app import EventsCompactionConfig
 from google.adk.tools import FunctionTool, load_memory
 
-from meal_concierge import config, tools
-from meal_concierge.observability import init_tracing
-from meal_concierge.plugins import (
+import config, tools
+from observability import init_tracing
+from plugins import (
     AsyncMemoryPlugin,
     IntentOutcomeTracingPlugin,
     SafetyGuardrailPlugin,
